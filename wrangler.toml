@@ -1,0 +1,12 @@
+# Komorebi Habits API — Cloudflare Worker
+name = "komorebi-habits-api"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+
+# Custom domain (set up in the Cloudflare dashboard):
+# routes = [{ pattern = "habits-api.komorebi.app/*", custom_domain = true }]
+
+# Secrets — set with `wrangler secret put <NAME>`:
+#   SUPABASE_URL              https://<project>.supabase.co
+#   SUPABASE_SERVICE_ROLE_KEY service-role key (NEVER ship to clients)
+#   SUPABASE_JWT_SECRET       Auth > JWT secret (verifies user access tokens)
