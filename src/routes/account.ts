@@ -23,7 +23,6 @@ account.delete("/", async (c) => {
     "habits_settings",
     "adaptive_reminder_suggestions",
     "habits_ai_reports",
-    "habit_score_cache",
     "challenge_completions",
     "challenge_participants",
     "challenges",
@@ -34,7 +33,6 @@ account.delete("/", async (c) => {
     "habit_pauses",
     "habit_skips",
     "habit_completions",
-    "streaks",
     "habits",
   ] as const;
 
