@@ -58,6 +58,15 @@ test("last-write-wins tables need both timestamps", () => {
   assert.equal(goal.row["updated_at"], 1_793_448_000_000);
 });
 
+test("routine time of day is kept, and a payload without it leaves it out", () => {
+  const ios = build("routine", { title: "Morning", time_of_day: "morning", created_at: 1, updated_at: 1 });
+  assert.ok(!("error" in ios));
+  assert.equal(ios.row["time_of_day"], "morning");
+  const android = build("routine", { title: "Morning", created_at: 1, updated_at: 1 });
+  assert.ok(!("error" in android));
+  assert.equal(Object.hasOwn(android.row, "time_of_day"), false);
+});
+
 test("bad values are refused", () => {
   assert.deepEqual(build("routine", { title: "Morning", habit_ids: "h1", created_at: 1, updated_at: 1 }), {
     error: "Bad habit_ids",

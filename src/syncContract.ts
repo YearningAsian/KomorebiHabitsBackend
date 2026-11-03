@@ -31,7 +31,7 @@ export const ENTITIES: Readonly<Record<string, EntitySpec>> = {
   routine: {
     table: "routines",
     mode: "lww",
-    columns: ["title", "description", "icon", "color", "reminder_time", "sort_order", "is_archived"],
+    columns: ["title", "description", "icon", "color", "reminder_time", "time_of_day", "sort_order", "is_archived"],
     links: { table: "routine_habits", parentColumn: "routine_id", ordered: true },
   },
   routine_session: {
